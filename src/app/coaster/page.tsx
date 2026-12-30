@@ -1,5 +1,6 @@
 'use client';
 
+import { loadImage } from '@/components/game/imageLoader';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { CoasterProvider } from '@/context/CoasterContext';
@@ -121,8 +122,7 @@ function CoasterSpriteGallery({ count: defaultCount = 16, cols: defaultCols = 4,
       const sheet = COASTER_SPRITE_PACK.sheets.find(s => s.id === sheetId);
       if (!sheet) return;
 
-      const img = new Image();
-      img.onload = () => {
+      loadImage(sheet.src).then((img) => {
         // Filter red background
         const filtered = filterBackgroundColor(img);
         loaded.set(sheetId, filtered);
@@ -130,8 +130,7 @@ function CoasterSpriteGallery({ count: defaultCount = 16, cols: defaultCols = 4,
         if (loadCount === sheetsToLoad.size) {
           setLoadedSheets(new Map(loaded));
         }
-      };
-      img.src = sheet.src;
+      }).catch(console.error);
     });
   }, [randomSprites]);
 

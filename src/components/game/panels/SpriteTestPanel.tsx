@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { loadImage } from '@/components/game/imageLoader';
 import { useGame } from '@/context/GameContext';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -29,18 +30,9 @@ export function SpriteTestPanel({ onClose }: { onClose: () => void }) {
         setSpriteSheets(prev => ({ ...prev, [key]: null }));
         return Promise.resolve();
       }
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          setSpriteSheets(prev => ({ ...prev, [key]: img }));
-          resolve();
-        };
-        img.onerror = () => {
-          setSpriteSheets(prev => ({ ...prev, [key]: null }));
-          resolve();
-        };
-        img.src = src;
-      });
+      return loadImage(src)
+        .then((img) => setSpriteSheets(prev => ({ ...prev, [key]: img })))
+        .catch(() => setSpriteSheets(prev => ({ ...prev, [key]: null })));
     };
     
     Promise.all([

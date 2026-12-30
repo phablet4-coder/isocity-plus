@@ -182,6 +182,10 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000). The theme park sibling, IsoCoaster, lives at [http://localhost:3000/coaster](http://localhost:3000/coaster).
 
+## 💻 Play it on your computer
+
+Windows and Mac installers are on the [Releases page](https://github.com/phablet4-coder/isocity-plus/releases) once published. The game asks before it ever checks for updates. [DESKTOP.md](DESKTOP.md) covers building them.
+
 ## 🌐 Put it online
 
 Want friends to play it over the internet? [DEPLOY.md](DEPLOY.md) walks through hosting it on a VPS with HTTPS.

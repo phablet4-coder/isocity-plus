@@ -16,6 +16,7 @@ import { drawGuest } from '@/components/coaster/guests';
 import { useCoasterLightingSystem } from '@/components/coaster/lightingSystem';
 import { useCoasterCloudSystem, Cloud } from '@/components/coaster/cloudSystem';
 import { drawBeachOnWater } from '@/components/game/drawing';
+import { loadImage } from '@/components/game/imageLoader';
 
 // Track tools that support drag-to-draw
 const TRACK_DRAG_TOOLS: Tool[] = [
@@ -2528,17 +2529,12 @@ export function CoasterGrid({
     const loadSheets = async () => {
       const loadPromises = COASTER_SPRITE_PACK.sheets.map(sheet => 
         new Promise<{ id: string; canvas: HTMLCanvasElement } | null>((resolve) => {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => {
-            const filtered = filterBackgroundColor(img);
-            resolve({ id: sheet.id, canvas: filtered });
-          };
-          img.onerror = () => {
-            console.error(`Failed to load sprite sheet ${sheet.id}`);
-            resolve(null);
-          };
-          img.src = sheet.src;
+          loadImage(sheet.src)
+            .then((img) => resolve({ id: sheet.id, canvas: filterBackgroundColor(img) }))
+            .catch(() => {
+              console.error(`Failed to load sprite sheet ${sheet.id}`);
+              resolve(null);
+            });
         })
       );
       
@@ -2557,11 +2553,7 @@ export function CoasterGrid({
   
   // Load water texture
   useEffect(() => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => setWaterImage(img);
-    img.onerror = () => console.error('Failed to load water texture');
-    img.src = WATER_ASSET_PATH;
+    loadImage(WATER_ASSET_PATH).then(setWaterImage).catch(() => console.error('Failed to load water texture'));
   }, []);
   
   // Cloud system

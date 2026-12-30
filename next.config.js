@@ -26,10 +26,16 @@ const securityHeaders = [
 ];
 
 /** @type {import('next').NextConfig} */
+const desktop = process.env.NEXT_PUBLIC_DESKTOP === '1';
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  headers: async () => [{ source: '/:path*', headers: securityHeaders }],
+  // The desktop app ships plain files with no server, so its security policy
+  // lives in src-tauri/tauri.conf.json instead of these headers
+  ...(desktop
+    ? { output: 'export', trailingSlash: true }
+    : { headers: async () => [{ source: '/:path*', headers: securityHeaders }] }),
   reactCompiler: true,
   devIndicators: false, // the floating "N" badge covered the sidebar buttons
 };

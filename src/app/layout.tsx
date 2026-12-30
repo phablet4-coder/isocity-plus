@@ -3,6 +3,8 @@ import { Playfair_Display, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { getLocale } from "gt-next/server";
 import { GTProvider } from "gt-next";
+import { DesktopShell } from '@/components/desktop/DesktopShell';
+import { IS_DESKTOP } from '@/lib/updates';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -66,7 +68,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: {children: React.ReactNode;}) {
   return (
-  <html className={`dark ${playfair.variable} ${dmSans.variable}`} lang={await getLocale()}>
+  <html className={`dark ${playfair.variable} ${dmSans.variable}`} lang={IS_DESKTOP ? 'en' : await getLocale()}>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="apple-touch-icon" href="/assets/buildings/residential.png" />
@@ -84,7 +86,7 @@ export default async function RootLayout({ children }: {children: React.ReactNod
         type="image/webp" />
 
       </head>
-      <body className="bg-background text-foreground antialiased font-sans overflow-hidden"><GTProvider>{children}</GTProvider></body>
+      <body className="bg-background text-foreground antialiased font-sans overflow-hidden">{IS_DESKTOP ? <DesktopShell>{children}</DesktopShell> : <GTProvider>{children}</GTProvider>}</body>
     </html>
   );
 }

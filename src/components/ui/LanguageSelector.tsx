@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocale, useSetLocale } from 'gt-next/client';
+import { rememberLocale } from '@/lib/desktopLocale';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -91,6 +92,7 @@ export function LanguageSelector({
   const currentLanguage = LANGUAGES.find(l => l.code === locale) || LANGUAGES[0];
 
   const handleSelectLanguage = (code: string) => {
+    rememberLocale(code);
     setLocale(code);
     setIsOpen(false);
   };
@@ -168,7 +170,7 @@ export function LanguageSelector({
         {LANGUAGES.map((language) => (
           <DropdownMenuItem
             key={language.code}
-            onClick={() => setLocale(language.code)}
+            onClick={() => { rememberLocale(language.code); setLocale(language.code); }}
             className="flex items-center justify-between gap-2 cursor-pointer"
           >
             <span>{language.name}</span>

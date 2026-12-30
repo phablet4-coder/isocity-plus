@@ -12,8 +12,11 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { SpriteTestPanel } from './SpriteTestPanel';
+import { UpdateSettings } from '@/components/desktop/UpdateSettings';
 import { SavedCityMeta } from '@/types/game';
 import { LocaleSelector } from 'gt-next';
+import { LanguageSelector } from '@/components/ui/LanguageSelector';
+import { IS_DESKTOP } from '@/lib/updates';
 
 // Translatable UI labels
 import { CITY_MAPS, CITY_MAP_SIZES, DEFAULT_CITY_MAP_SIZE, getCityMap } from '@/lib/cityMaps';
@@ -280,7 +283,7 @@ export function SettingsPanel() {
             <div className="py-2">
               <Label>{m(UI_LABELS.language)}</Label>
               <p className="text-muted-foreground text-xs mb-2">{m(UI_LABELS.languageDesc)}</p>
-              <LocaleSelector />
+              {IS_DESKTOP ? <LanguageSelector variant="outline" /> : <LocaleSelector />}
             </div>
           </div>
 
@@ -592,6 +595,8 @@ export function SettingsPanel() {
             </div>
           )}
           
+          <UpdateSettings />
+
           <Separator />
           
           <div>
